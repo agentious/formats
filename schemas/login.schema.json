@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "key_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "file": {
+      "type": "string"
+    },
+    "txn": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "key_id",
+    "created_at",
+    "file",
+    "txn"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "omitClaudeMd": {
+          "type": "boolean"
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9._:[\\]-]+$"
+        },
+        "maxTurns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "tools": {
+          "type": "object",
+          "properties": {
+            "add": {
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9_.:-]+(\\([^)\\p{Cc}]*\\))?$"
+              }
+            },
+            "remove": {
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9_.:-]+(\\([^)\\p{Cc}]*\\))?$"
+              }
+            }
+          },
+          "required": [
+            "add",
+            "remove"
+          ],
+          "additionalProperties": false
+        },
+        "allowAll": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "settings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "agent_id": {
+                    "type": "string"
+                  },
+                  "settings": {
+                    "type": "object",
+                    "properties": {
+                      "omitClaudeMd": {
+                        "type": "boolean"
+                      },
+                      "model": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "pattern": "^[A-Za-z0-9._:[\\]-]+$"
+                      },
+                      "maxTurns": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 200
+                      },
+                      "tools": {
+                        "type": "object",
+                        "properties": {
+                          "add": {
+                            "maxItems": 100,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 200,
+                              "pattern": "^[A-Za-z0-9_.:-]+(\\([^)\\p{Cc}]*\\))?$"
+                            }
+                          },
+                          "remove": {
+                            "maxItems": 100,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 200,
+                              "pattern": "^[A-Za-z0-9_.:-]+(\\([^)\\p{Cc}]*\\))?$"
+                            }
+                          }
+                        },
+                        "required": [
+                          "add",
+                          "remove"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "allowAll": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "updated_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  }
+                },
+                "required": [
+                  "agent_id",
+                  "settings",
+                  "updated_at"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "settings"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "agent_id": {
+              "type": "string"
+            },
+            "settings": {
+              "type": "object",
+              "properties": {
+                "omitClaudeMd": {
+                  "type": "boolean"
+                },
+                "model": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "pattern": "^[A-Za-z0-9._:[\\]-]+$"
+                },
+                "maxTurns": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200
+                },
+                "tools": {
+                  "type": "object",
+                  "properties": {
+                    "add": {
+                      "maxItems": 100,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "pattern": "^[A-Za-z0-9_.:-]+(\\([^)\\p{Cc}]*\\))?$"
+                      }
+                    },
+                    "remove": {
+                      "maxItems": 100,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "pattern": "^[A-Za-z0-9_.:-]+(\\([^)\\p{Cc}]*\\))?$"
+                      }
+                    }
+                  },
+                  "required": [
+                    "add",
+                    "remove"
+                  ],
+                  "additionalProperties": false
+                },
+                "allowAll": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "agent_id",
+            "settings"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  ]
+}

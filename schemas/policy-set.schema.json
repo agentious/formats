@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "source.add",
+        "install.external",
+        "install.generated",
+        "install.local",
+        "mcp.move",
+        "risk.high",
+        "run.ephemeral",
+        "scan.remote"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "ask",
+        "allow",
+        "deny"
+      ]
+    },
+    "previous": {
+      "type": "string",
+      "enum": [
+        "ask",
+        "allow",
+        "deny"
+      ]
+    },
+    "changed": {
+      "type": "boolean"
+    },
+    "file": {
+      "type": "string"
+    },
+    "txn": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "action",
+    "mode",
+    "previous",
+    "changed",
+    "file",
+    "txn"
+  ],
+  "additionalProperties": false
+}

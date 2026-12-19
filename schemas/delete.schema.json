@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "sent": {
+      "type": "boolean"
+    },
+    "deleted_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "sha256",
+    "reason",
+    "sent",
+    "deleted_at",
+    "notes"
+  ],
+  "additionalProperties": false
+}

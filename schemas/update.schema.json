@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "enum": [
+        "user",
+        "project"
+      ]
+    },
+    "lock": {
+      "type": "string"
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "no-op",
+              "fast-forward",
+              "merged",
+              "conflict",
+              "missing"
+            ]
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "risk": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "newRisk": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transforms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sidecar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "file",
+          "result",
+          "from",
+          "to",
+          "risk",
+          "newRisk",
+          "transforms",
+          "sidecar"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "string",
+          "enum": [
+            "proceed",
+            "approval_required",
+            "denied"
+          ]
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "source.add",
+              "install.external",
+              "install.generated",
+              "install.local",
+              "mcp.move",
+              "risk.high",
+              "run.ephemeral",
+              "scan.remote"
+            ]
+          }
+        }
+      },
+      "required": [
+        "result",
+        "actions"
+      ],
+      "additionalProperties": false
+    },
+    "dryRun": {
+      "type": "boolean"
+    },
+    "txn": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "scope",
+    "lock",
+    "agents",
+    "decision",
+    "dryRun",
+    "txn"
+  ],
+  "additionalProperties": false
+}

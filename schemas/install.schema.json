@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "enum": [
+        "user",
+        "project"
+      ]
+    },
+    "lock": {
+      "type": "string"
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "entry_id": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "change": {
+            "type": "string",
+            "enum": [
+              "create",
+              "update",
+              "none"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "trustedSource": {
+            "type": "boolean"
+          },
+          "risk": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transforms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mcpInlined": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mcpShared": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requiredEnv": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "file",
+          "change",
+          "source",
+          "commit",
+          "license",
+          "trustedSource",
+          "risk",
+          "transforms",
+          "mcpInlined",
+          "mcpShared",
+          "requiredEnv"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "string",
+          "enum": [
+            "proceed",
+            "approval_required",
+            "denied"
+          ]
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "source.add",
+              "install.external",
+              "install.generated",
+              "install.local",
+              "mcp.move",
+              "risk.high",
+              "run.ephemeral",
+              "scan.remote"
+            ]
+          }
+        }
+      },
+      "required": [
+        "result",
+        "actions"
+      ],
+      "additionalProperties": false
+    },
+    "dryRun": {
+      "type": "boolean"
+    },
+    "txn": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "scope",
+    "lock",
+    "agents",
+    "decision",
+    "dryRun",
+    "txn"
+  ],
+  "additionalProperties": false
+}

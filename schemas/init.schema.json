@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "enum": [
+        "user",
+        "project"
+      ]
+    },
+    "skill": {
+      "type": "string"
+    },
+    "config": {
+      "type": "string"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "source.add",
+          "install.external",
+          "install.generated",
+          "install.local",
+          "mcp.move",
+          "risk.high",
+          "run.ephemeral",
+          "scan.remote"
+        ]
+      }
+    },
+    "txn": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "scope",
+    "skill",
+    "config",
+    "actions",
+    "txn"
+  ],
+  "additionalProperties": false
+}

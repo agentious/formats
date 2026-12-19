@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "type": "string",
+          "const": "compact"
+        },
+        "query": {
+          "type": "string"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "tools": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "mcp": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "inline": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "inline"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "license": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source": {
+                "type": "string"
+              },
+              "risk": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "score": {
+                "type": "number"
+              },
+              "duplicates": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "untrusted": {
+                "type": "boolean",
+                "const": true
+              },
+              "tier": {
+                "type": "string",
+                "enum": [
+                  "free",
+                  "premium",
+                  "exclusive"
+                ]
+              },
+              "owner": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "description",
+              "tools",
+              "mcp",
+              "license",
+              "source",
+              "risk",
+              "score",
+              "duplicates",
+              "untrusted"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "fields",
+        "query",
+        "results"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "type": "string",
+          "const": "full"
+        },
+        "query": {
+          "type": "string"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "const": "agent"
+              },
+              "source": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "commit": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "when_to_use": {
+                "type": "string"
+              },
+              "tools": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "model": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mcp": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "inline": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "inline"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "skills": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "hooks": {
+                "type": "boolean"
+              },
+              "body_head": {
+                "type": "string"
+              },
+              "body_hash": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "license": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "license_conflict": {
+                "type": "boolean"
+              },
+              "repo_stars": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "last_commit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "risk": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "token_estimate": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "prior": {
+                "type": "number"
+              },
+              "duplicates": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tier": {
+                "type": "string",
+                "enum": [
+                  "free",
+                  "premium",
+                  "exclusive"
+                ]
+              },
+              "premium_of": {
+                "type": "string"
+              },
+              "credit": {
+                "type": "object",
+                "properties": {
+                  "author": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "author",
+                  "repo"
+                ],
+                "additionalProperties": false
+              },
+              "owner": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "score": {
+                "type": "number"
+              },
+              "untrusted": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "source",
+              "path",
+              "commit",
+              "name",
+              "description",
+              "when_to_use",
+              "tools",
+              "model",
+              "mcp",
+              "skills",
+              "hooks",
+              "body_head",
+              "body_hash",
+              "sha256",
+              "license",
+              "license_conflict",
+              "repo_stars",
+              "last_commit",
+              "risk",
+              "token_estimate",
+              "prior",
+              "duplicates",
+              "score",
+              "untrusted"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "fields",
+        "query",
+        "results"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

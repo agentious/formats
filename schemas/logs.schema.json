@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "since": {
+      "type": "string"
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "agent": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "durationMs": {
+            "type": "number"
+          },
+          "turns": {
+            "type": "number"
+          },
+          "startingContext": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tokens": {
+            "type": "number"
+          },
+          "cost": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tools": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "errors": {
+            "type": "number"
+          },
+          "stop": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "end",
+                  "max turns",
+                  "budget",
+                  "error"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "agent",
+          "start",
+          "durationMs",
+          "turns",
+          "startingContext",
+          "tokens",
+          "cost",
+          "tools",
+          "errors",
+          "stop"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "since",
+    "runs"
+  ],
+  "additionalProperties": false
+}

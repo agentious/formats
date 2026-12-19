@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "agent": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "user",
+        "project"
+      ]
+    },
+    "file": {
+      "type": "string"
+    },
+    "sidecar": {
+      "type": "string"
+    },
+    "take": {
+      "type": "string",
+      "enum": [
+        "ours",
+        "theirs",
+        "merged"
+      ]
+    },
+    "changed": {
+      "type": "boolean"
+    },
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+      }
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "string",
+          "enum": [
+            "proceed",
+            "approval_required",
+            "denied"
+          ]
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "source.add",
+              "install.external",
+              "install.generated",
+              "install.local",
+              "mcp.move",
+              "risk.high",
+              "run.ephemeral",
+              "scan.remote"
+            ]
+          }
+        }
+      },
+      "required": [
+        "result",
+        "actions"
+      ],
+      "additionalProperties": false
+    },
+    "txn": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "agent",
+    "scope",
+    "file",
+    "sidecar",
+    "take",
+    "changed",
+    "markers",
+    "decision",
+    "txn"
+  ],
+  "additionalProperties": false
+}

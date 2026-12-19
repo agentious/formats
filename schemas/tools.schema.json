@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "harness": {
+      "type": "string",
+      "enum": [
+        "claude",
+        "codex",
+        "opencode"
+      ]
+    },
+    "agent": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "user",
+        "project"
+      ]
+    },
+    "declared": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "builtins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "has": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "has"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "servers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "harness",
+              "inline"
+            ]
+          },
+          "transport": {
+            "type": "string",
+            "enum": [
+              "http",
+              "sse",
+              "stdio",
+              "unknown"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "needs env",
+              "needs login",
+              "not found",
+              "unreachable",
+              "not checked",
+              "unknown"
+            ]
+          },
+          "has": {
+            "type": "boolean"
+          },
+          "probed": {
+            "type": "boolean"
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "has": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "has"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "source",
+          "transport",
+          "state",
+          "has",
+          "probed",
+          "tools"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "allowAll": {
+      "type": "object",
+      "properties": {
+        "changed": {
+          "type": "boolean"
+        },
+        "txn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "changed",
+        "txn"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "harness",
+    "agent",
+    "scope",
+    "declared",
+    "builtins",
+    "servers"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "agents": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string"
+        },
+        "additionalProperties": {}
+      }
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "file",
+        "inline"
+      ]
+    },
+    "fallback": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "ids",
+    "agents",
+    "mode",
+    "fallback"
+  ],
+  "additionalProperties": false
+}
