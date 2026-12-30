@@ -1,10 +1,11 @@
 {
 	"LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-	"README.md": "be9a41172d25b75dbefa0139eb26aad913b8177e375a95fef8d81c95243abdde",
-	"agent-frontmatter.md": "4ee734e8f2905b08b8f8b67e2c72581f8fd1ab94c96634524df573d7f1d4610e",
+	"README.md": "3a542c75b6c617aff3c0631298e2910784eb0b9cbec9c48aa4ce6c49e49fdead",
+	"agent-frontmatter.md": "c8946b45a353b166593ba25a3da72285b1266845a857d585f36aff6329ec439c",
 	"config.md": "c6e2b23e3efffa474492717e5fb9f6bee1e34b25b786bacf798c11a9b5d64f5e",
 	"envelope.md": "b828fbcc7e5b6e93fb4f79789b40bffd71c643625eee99abbfdfe8f73e5f1a88",
 	"lock.md": "a3259ddae7fddbe1e38058b55e0fc70596e5654da573f764cde16fc215da7029",
+	"schemas/agent-frontmatter.schema.json": "9b1f72194651ce9cba1d0befa7720d08ad158b18d6cf8a53ecf808e88732bb2c",
 	"schemas/bundle-manifest.schema.json": "043829842791ec427f4010572b9b24063ad0b245d3221018d0877209fdd3d0d6",
 	"schemas/bundle-response.schema.json": "7cf52fb84c90b7d18f378a5601c9964b2fb1443fb11cc29d7f44552c9b289d61",
 	"schemas/config-cmd.schema.json": "98d353e2decd6cc139588111e8346d6ed6f4d2633f393cb773019d672a0eeb91",

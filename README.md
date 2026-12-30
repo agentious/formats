@@ -11,7 +11,7 @@ The schemas are generated from the zod models in the agentious CLI (`node script
 | [envelope.md](envelope.md), `schemas/envelope.schema.json` | the `--json` output of every command |
 | [lock.md](lock.md), `schemas/lock.schema.json` | `agentious.lock.json`, the record of installed agents |
 | [config.md](config.md), `schemas/config.schema.json` | `config.yaml`, sources, policy and defaults |
-| [agent-frontmatter.md](agent-frontmatter.md) | the YAML frontmatter of an agent file |
+| [agent-frontmatter.md](agent-frontmatter.md), [`schemas/agent-frontmatter.schema.json`](schemas/agent-frontmatter.schema.json) | the parsed YAML frontmatter of an agent file |
 | `schemas/plan.schema.json` | the plan an install, update or removal shows before it asks for approval |
 | `manifest.json` | the sha256 of every file of an export, LF-normalized text |
 
